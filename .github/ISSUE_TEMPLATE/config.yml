@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Modrinth 项目页
+    url: https://modrinth.com/plugin/thekill
+    about: 查看介绍、版本更新与下载
+  - name: GitHub 仓库源码
+    url: https://github.com/hanbaomao/TheKill
+    about: 查看源码与 README
