@@ -1,5 +1,7 @@
 # TheKillPlugin
 
+**This plugin is provided as-is, only for a specific version, and compatibility with other versions or plugins isn't guaranteed. Continuous maintenance or feature requests aren't promised. MIT lets you fork and modify it yourself.**
+
 **A server management suite for Paper 26.3 and Java 25.** Kill sword, mute system, server pause, resource pack push, player protection, and offline player data lookup — configured from `config.yml` and `messages.yml`.
 
 You can check it out at https://modrinth.com/plugin/thekill
