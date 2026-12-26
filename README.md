@@ -2,6 +2,8 @@
 
 **A server management suite for Paper 26.3 and Java 25.** Kill sword, mute system, server pause, resource pack push, player protection, and offline player data lookup — configured from `config.yml` and `messages.yml`.
 
+You can check it out at https://modrinth.com/plugin/thekill
+
 ## Features
 
 ### Kill Sword (`/thekill kill give`)
