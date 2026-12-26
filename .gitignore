@@ -9,3 +9,4 @@ playerdata.yml
 packages/*.zip
 *.jar
 !libs/*.jar
+push.bat
