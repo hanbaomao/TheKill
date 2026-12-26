@@ -1,0 +1,109 @@
+name: Bug 报告
+description: 报告 TheKillPlugin 的问题（请填写完整信息）
+title: "[Bug] "
+labels: ["bug"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索现有 Issue，并准备好完整的服务器日志。
+        只支持 Paper 26.3 / Java 25；其他版本请先在描述里说明。
+
+  - type: input
+    id: plugin_version
+    attributes:
+      label: 插件版本
+      placeholder: "例如 3.0"
+    validations:
+      required: true
+
+  - type: input
+    id: server_version
+    attributes:
+      label: 服务端版本与构建号
+      description: 在启动日志或 /version 中查看
+      placeholder: "例如 Paper 26.3.build.223-stable"
+    validations:
+      required: true
+
+  - type: input
+    id: java_version
+    attributes:
+      label: Java 版本
+      placeholder: "例如 Java 25"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_feature
+    attributes:
+      label: 涉及的模块
+      multiple: true
+      options:
+        - "秒杀剑 (/thekill kill)"
+        - "踢人/封禁剑 (/thekill kickban)"
+        - "禁言系统 (/mute /thekill speak)"
+        - "服务器暂停/恢复 (/thekill server)"
+        - "数据包推送 (/thekill package)"
+        - "实体高亮 (/thekill see)"
+        - "命令方块 (/thekill cb)"
+        - "原版指令替换 (/ban /kick /tempban 等)"
+        - "玩家保护 (/thekill protect)"
+        - "离线玩家数据 (/thekill allplayerlist)"
+        - "其他/未知"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: config_regenerated
+    attributes:
+      label: 升级后是否删除旧配置重新生成？
+      description: "saveResource(..., false) 不会覆盖旧 config.yml / messages.yml"
+      options:
+        - "是，已删除旧配置并重启生成"
+        - "否，直接覆盖了 jar"
+        - "首次安装/全新服务器"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 执行 ...
+        2. 点击 ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为 / 报错日志
+      description: 请直接粘贴控制台完整堆栈，不要只发截图
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: "我已搜索现有 Issue，确认不是重复问题"
+          required: true
+        - label: "我已在测试服务器/非生产环境复现，并知道 Paper 26.3 处于 alpha"
+          required: true
+        - label: "如果涉及数据包推送，我已确认 config.yml 中 package-http-enabled 已开启且 package-host 可被客户端访问"
+          required: false
+        - label: "我已尝试卸载其他可能冲突的插件后测试"
+          required: true
