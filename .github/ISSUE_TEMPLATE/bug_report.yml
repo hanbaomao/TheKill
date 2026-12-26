@@ -7,8 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢反馈。提交前请先搜索现有 Issue，并准备好完整的服务器日志。
-        只支持 Paper 26.3 / Java 25；其他版本请先在描述里说明。
+        感谢反馈。提交前请先搜索现有 Issue，并准备好完整的服务器日志，相关隐私内容请删减。
 
   - type: input
     id: plugin_version
@@ -89,7 +88,7 @@ body:
     id: actual
     attributes:
       label: 实际行为 / 报错日志
-      description: 请直接粘贴控制台完整堆栈，不要只发截图
+      description: 请直接粘贴控制台完整堆栈（相关隐私内容请删减），不要只发截图
       render: shell
     validations:
       required: true
