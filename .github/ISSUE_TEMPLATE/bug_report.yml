@@ -88,7 +88,7 @@ body:
     id: actual
     attributes:
       label: 实际行为 / 报错日志
-      description: 请直接粘贴控制台完整堆栈（相关隐私内容请删减），不要只发截图
+      description: 请直接粘贴控制台完整堆栈，或者复制包含起因、经过、结果的完整片段，不要只发截图。如果您有一些不太像公开的内容，可以适当删除
       render: shell
     validations:
       required: true
