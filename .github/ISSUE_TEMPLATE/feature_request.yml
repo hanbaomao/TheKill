@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        注意：本项目不承诺持续维护或实现功能请求。MIT 协议允许你自行 fork 修改。
+        注意：本项目不承诺持续维护或实现功能请求，但我们会在这些时间内尽力。MIT 协议允许你自行 fork 修改。
 
   - type: textarea
     id: problem
@@ -36,7 +36,7 @@ body:
     attributes:
       label: 确认
       options:
-        - label: "我知道这是功能请求，不保证被实现"
+        - label: "我知道这是功能请求，开发人员可能正在进行其他活动，愿意等待"
           required: true
         - label: "我已搜索现有 Issue，确认不是重复请求"
           required: true
