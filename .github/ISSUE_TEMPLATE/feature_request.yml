@@ -1,5 +1,5 @@
 name: 功能请求
-description: 提出新功能或改动建议（不保证实现）
+description: 提出新功能或改动建议（不保证实现，但我们尽力）
 title: "[Feature] "
 labels: ["enhancement"]
 body:
