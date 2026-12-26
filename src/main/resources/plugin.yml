@@ -1,0 +1,17 @@
+name: TheKillPlugin
+version: 3.0
+main: com.thekill.TheKillPlugin
+api-version: '26.3'
+commands:
+  thekill:
+    description: TheKill 秒杀剑主命令
+    usage: /thekill help
+  mute:
+    description: 禁言玩家
+    usage: /mute <player>
+  unmute:
+    description: 解除禁言
+    usage: /unmute <player>
+  mtoggle:
+    description: 切换禁言状态
+    usage: /mtoggle <player>

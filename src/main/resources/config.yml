@@ -1,0 +1,40 @@
+# 全局是否开启秒杀
+global-enabled: true
+# 强制模式：0=未强制, 1=强制开启, 2=强制关闭
+force-mode: 0
+# 允许使用秒杀剑指令和获取秒杀剑的玩家白名单
+allowed-players: []
+# 允许使用踢人/封禁剑指令和获取的玩家白名单
+kickban-players: []
+# 允许使用禁言指令的玩家白名单
+speak-players: []
+# 被禁言的玩家名单
+muted-players: []
+# 单独开启秒杀的玩家名单（无视全局关闭）
+only-players: []
+# 开启了 seeall 高亮的玩家
+see-all-players: []
+# 被控制台强制开启了 seeall 高亮的玩家
+ht-see-all-players: []
+# 被批许的服务器修复人员（不受暂停限制）
+repair-players: []
+# 允许使用 /thekill cb 相关指令的玩家（方便在游戏内点击清除）
+cb-allowed-players: []
+# 保护玩家名单（除控制台和他自己外，他人/实体/命令不能对他执行任何行动）
+protected-players: []
+
+# 替换指令列表（前面加 # 即可关闭该替换，如：# - ban）
+replacement-commands:
+  - ban
+  - kick
+  - ban-ip
+  - tempban
+  - tempban-ip
+
+# ================= 数据包推送 =================
+# 是否启用数据包 HTTP 服务（默认关闭；关闭后无法推送数据包/材质包，/thekill package list 仍可用）
+package-http-enabled: false
+# 数据包 HTTP 服务对外暴露的主机地址（客户端访问地址）
+package-host: 127.0.0.1
+# 数据包 HTTP 服务端口
+package-port: 8123

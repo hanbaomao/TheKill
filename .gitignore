@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.vscode/
+run/
+plugins/
+logs/
+playerdata.yml
+packages/*.zip
+*.jar
+!libs/*.jar
