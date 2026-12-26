@@ -94,6 +94,15 @@ body:
     validations:
       required: true
 
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息（以上未覆盖）
+      description: 其他与本问题相关的信息，例如插件列表、特殊配置、截图链接等
+      placeholder: "没有可留空"
+    validations:
+      required: false
+
   - type: checkboxes
     id: checklist
     attributes:
