@@ -91,10 +91,10 @@ You can check it out at https://modrinth.com/plugin/thekill
 | Command | Console | Players | Description |
 |---|---|---|---|
 | `/thekill help` | yes | yes | Show help |
-| `/thekill kill give [player]` | yes | whitelist | Give Kill Sword |
-| `/thekill kickban give [player]` | yes | whitelist | Give Kick/Ban Sword |
-| `/thekill speak mute\|unmute\|toggle <player>` | yes | whitelist | Mute management |
-| `/mute`, `/unmute`, `/mtoggle` | yes | whitelist | Shortcut mute commands |
+| `/thekill kill give [player]` | yes | kill whitelist | Give Kill Sword |
+| `/thekill kickban give [player]` | yes | kickban whitelist | Give Kick/Ban Sword |
+| `/thekill speak mute\|unmute\|toggle <player>` | yes | speak whitelist | Mute management |
+| `/mute`, `/unmute`, `/mtoggle` | yes | speak whitelist | Shortcut mute commands |
 | `/thekill server stop\|start` | yes | no | Pause / resume server |
 | `/thekill repair on\|off\|list` | yes | no | Repair player management |
 | `/thekill see on\|off\|list` | yes | yes | Entity glow |
