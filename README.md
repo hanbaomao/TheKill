@@ -88,23 +88,92 @@ You can check it out at https://modrinth.com/plugin/thekill
 
 ## Commands
 
-| Command | Console | Players | Description |
-|---|---|---|---|
-| `/thekill help` | yes | yes | Show help |
-| `/thekill kill give [player]` | yes | kill whitelist | Give Kill Sword |
-| `/thekill kickban give [player]` | yes | kickban whitelist | Give Kick/Ban Sword |
-| `/thekill speak mute\|unmute\|toggle <player>` | yes | speak whitelist | Mute management |
-| `/mute`, `/unmute`, `/mtoggle` | yes | speak whitelist | Shortcut mute commands |
-| `/thekill server stop\|start` | yes | no | Pause / resume server |
-| `/thekill repair on\|off\|list` | yes | no | Repair player management |
-| `/thekill see on\|off\|list` | yes | see whitelist | Entity glow |
-| `/thekill see forceon\|forceoff\|forcelist` | yes | no | Forced glow |
-| `/thekill cb list\|air\|allow` | yes | CB whitelist | Command block management |
-| `/thekill package ...` | yes | no | Resource pack push |
-| `/thekill protect ...` | yes | no | Player protection |
-| `/thekill allplayerlist ...` | yes | no | Offline player data |
-| `/thekill reload` | yes | no | Reload config |
-| `/thekill unload` | yes | no | Unload plugin |
+> Tab completion is available for `/ban`, `/kick`, `/ban-ip`, `/tempban`, `/tempban-ip`, `/mute`, `/unmute`, `/mtoggle`, and `/thekill package`.
+
+### Kill Sword / Kick-Ban Sword / Mute
+
+- `/thekill kill give [player]` — Give the Kill Sword. Requires Kill whitelist.
+- `/thekill kickban give [player]` — Give the Kick/Ban Sword. Requires Kick/Ban whitelist.
+- `/thekill speak mute <player>` — Mute the specified player. Requires Speak whitelist.
+- `/thekill speak unmute <player>` — Unmute the specified player. Requires Speak whitelist.
+- `/thekill speak toggle <player>` — Toggle mute status of the specified player. Requires Speak whitelist.
+- `/thekill speak list` — View the muted player list. Requires Speak whitelist.
+- `/mute <player>` — Shortcut: mute a player.
+- `/unmute <player>` — Shortcut: unmute a player.
+- `/mtoggle <player>` — Shortcut: toggle mute status.
+
+### Other Management
+
+- `/thekill see on [player]` — Enable entity glow (targets yourself if `player` is omitted). Requires Kill whitelist.
+- `/thekill see off [player]` — Disable entity glow (targets yourself if `player` is omitted). Requires Kill whitelist.
+- `/thekill see list` — View players with entity glow enabled. Requires Kill whitelist.
+- `/thekill cb list` — List loaded command blocks. Requires both Kill whitelist and CB whitelist.
+
+### Vanilla Ban / Kick Commands
+
+- `/ban <player> [reason]` — Permanently ban a player.
+- `/kick <player> [reason]` — Kick a player.
+- `/ban-ip <player/IP> [reason]` — Ban an IP (supports IPv6).
+- `/tempban <player> <duration> [reason]` — Temporarily ban a player (e.g. `10m`, `1h`, `1d`; alias `/tb`).
+- `/tempban-ip <player/IP> <duration> [reason]` — Temporarily ban an IP (e.g. `10m`, `1h`, `1d`; alias `/tbi`).
+
+### Console: Kill Sword Advanced Management
+
+- `/thekill kill allow add <player>` — Add a player to the Kill Sword whitelist.
+- `/thekill kill allow del <player>` — Remove a player from the Kill Sword whitelist.
+- `/thekill kill allow list` — View the Kill Sword whitelist.
+- `/thekill kill global on` — Enable the Kill Sword globally.
+- `/thekill kill global off` — Disable the Kill Sword globally.
+- `/thekill kill global allon` — Force enable for all whitelisted players.
+- `/thekill kill global alloff` — Force disable for all whitelisted players.
+- `/thekill kill global true` — Clear force mode.
+- `/thekill kill only on <player>` — Enable the Kill Sword only for the specified player.
+- `/thekill kill only off <player>` — Disable solo enable for the specified player.
+- `/thekill kill only list` — View the solo-enabled player list.
+- `/thekill kickban allow add <player>` — Add a player to the Kick/Ban Sword whitelist.
+- `/thekill kickban allow del <player>` — Remove a player from the Kick/Ban Sword whitelist.
+- `/thekill kickban allow list` — View the Kick/Ban Sword whitelist.
+- `/thekill speak allow add <player>` — Add a player to the Mute Command whitelist.
+- `/thekill speak allow del <player>` — Remove a player from the Mute Command whitelist.
+- `/thekill speak allow list` — View the Mute Command whitelist.
+
+### Console: Server & Command Blocks
+
+- `/thekill cb air` — Remove all loaded command blocks.
+- `/thekill cb allow add <player>` — Add a player to the CB whitelist.
+- `/thekill cb allow del <player>` — Remove a player from the CB whitelist.
+- `/thekill cb allow list` — View the CB whitelist.
+- `/thekill server stop` — Pause the server.
+- `/thekill server start` — Resume the server.
+- `/thekill repair on <player>` — Authorize a player as a repair player.
+- `/thekill repair off <player>` — Remove a player's repair player status.
+- `/thekill repair list` — View the repair player list.
+
+### Console: Resource Pack Push
+
+- `/thekill package <player|@selector|all> join <file> [--must]` — Check/push the pack on every login.
+- `/thekill package <player|@selector|all> now <file> [--must]` — Push the pack immediately.
+- `/thekill package <player|@selector|all> nextjoin <file> [--must]` — Push the pack once on next login.
+- `/thekill package list` — View pack list and push status.
+
+### Console: Player Protection
+
+- `/thekill protect list` — View protected players.
+- `/thekill protect add <player>` — Add a player to the protection list.
+- `/thekill protect del <player>` — Remove a player from the protection list.
+
+### Console: Player Data Lookup
+
+- `/thekill allplayerlist` — Query data for all players who have joined the server.
+- `/thekill allplayerlist <player|@selector>` — Query data for the specified player.
+
+### Console: Entity Glow & System
+
+- `/thekill see forceon <player>` — Force-enable entity glow for the specified player.
+- `/thekill see forceoff <player>` — Remove forced entity glow from the specified player.
+- `/thekill see forcelist` — View the forced glow player list.
+- `/thekill reload` — Reload configuration.
+- `/thekill unload` — Unload the plugin immediately.
 
 You can check the details in the game's help subcommand.
 
