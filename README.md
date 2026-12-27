@@ -97,7 +97,7 @@ You can check it out at https://modrinth.com/plugin/thekill
 | `/mute`, `/unmute`, `/mtoggle` | yes | speak whitelist | Shortcut mute commands |
 | `/thekill server stop\|start` | yes | no | Pause / resume server |
 | `/thekill repair on\|off\|list` | yes | no | Repair player management |
-| `/thekill see on\|off\|list` | yes | yes | Entity glow |
+| `/thekill see on\|off\|list` | yes | see whitelist | Entity glow |
 | `/thekill see forceon\|forceoff\|forcelist` | yes | no | Forced glow |
 | `/thekill cb list\|air\|allow` | yes | CB whitelist | Command block management |
 | `/thekill package ...` | yes | no | Resource pack push |
