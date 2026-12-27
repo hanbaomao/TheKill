@@ -106,6 +106,8 @@ You can check it out at https://modrinth.com/plugin/thekill
 | `/thekill reload` | yes | no | Reload config |
 | `/thekill unload` | yes | no | Unload plugin |
 
+You can check the details in the game's help subcommand.
+
 ## Configuration Notes
 
 - `server-prefix`, `server-pause-prefix`, `server-resume-prefix` control the chat prefix.
