@@ -10,3 +10,4 @@ packages/*.zip
 *.jar
 !libs/*.jar
 push.bat
+build.bat
