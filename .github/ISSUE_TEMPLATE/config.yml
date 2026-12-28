@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: TheKillPlugin 主联系 / 邮件支持
     url: mailto:thekill.plugin@outlook.com
-    about: Bug、误封申诉、功能建议、服务器咨询、合作等，请优先通过此邮箱联系。
+    about: 联系邮箱
   - name: 安全漏洞提交（私密）
     url: mailto:thekill.plugin@outlook.com?subject=%5BSecurity%5D%20TheKillPlugin%20Vulnerability%20Report
     about: 安全漏洞请不要在公开 Issue 中披露，使用此入口发送邮件，主题会自动带上 [Security]。
