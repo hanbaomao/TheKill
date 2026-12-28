@@ -192,7 +192,7 @@
 
 ## 简要说明
 
-TheKillPlugin 是一个适用于 Paper 26.3 / Java 25 的服务器管理套件。它提供由插件逻辑驱动的秒杀剑（绕过原版伤害）、同时拦截 `/say` 和 `/msg` 的禁言系统、冻结移动/红石/命令方块的全局服务器暂停、支持强制接受的资源包推送系统、每玩家独立的实体高亮、命令方块扫描与清除、封禁/踢出类原版指令替换、玩家保护以及离线玩家数据查询。所有文本均可在 `messages.yml` 中配置。资源包 HTTP 服务默认关闭，需在 `config.yml` 中启用并设置公网地址。Paper 26.3 当前为 alpha 版本，请先在测试服验证。
+TheKillPlugin 是一个适用于 Paper 26.3 / Java 25 的服务器管理套件。它提供由插件逻辑驱动的秒杀剑（绕过原版伤害）、同时拦截 `/say` 和 `/msg` 的禁言系统、冻结移动/红石/命令方块的全局服务器暂停、支持强制接受的资源包推送系统、每玩家独立的实体高亮、命令方块扫描与清除、封禁/踢出类原版指令替换、玩家保护以及离线玩家数据查询。所有文本均可在 `messages.yml` 中配置。资源包 HTTP 服务默认关闭，需在 `config.yml` 中启用并设置公网地址。插件当前为正式版本，但推荐先在测试服验证。
 
 -----
 # English version
@@ -389,4 +389,4 @@ You can check the details in the game's help subcommand.
 
 ## Short English Summary
 
-TheKillPlugin is a Paper 26.3 / Java 25 server management suite. It provides a plugin-driven Kill Sword that bypasses vanilla damage, a mute system that also blocks `/say` and `/msg`, a global server pause that freezes movement, redstone, and command blocks, a resource pack push system with optional forced acceptance, per-player entity glow, command block scanning and clearing, vanilla command replacement for bans and kicks, player protection, and offline player data lookup. All text is configurable in `messages.yml`. Resource pack HTTP serving is disabled by default and must be enabled in `config.yml` along with a public host address. Paper 26.3 is currently alpha; test on a staging server first.
+TheKillPlugin is a Paper 26.3 / Java 25 server management suite. It provides a plugin-driven Kill Sword that bypasses vanilla damage, a mute system that also blocks `/say` and `/msg`, a global server pause that freezes movement, redstone, and command blocks, a resource pack push system with optional forced acceptance, per-player entity glow, command block scanning and clearing, vanilla command replacement for bans and kicks, player protection, and offline player data lookup. All text is configurable in `messages.yml`. Resource pack HTTP serving is disabled by default and must be enabled in `config.yml` along with a public host address. The plugin is currently the official version, but it's recommended to test it on the test server first.
