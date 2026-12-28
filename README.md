@@ -3,6 +3,8 @@
 
 # TheKillPlugin
 
+***如果你需要联系开发者，可发至邮箱“Thekill.Plugin@outlook.com”***
+
 **本插件按“现状（As-is）”提供，仅针对特定版本，不保证与其他版本或其他插件的兼容性。不承诺持续维护或接受功能请求。MIT 协议允许你自行 fork 并修改。**
 
 **一个适用于 Paper 26.3 和 Java 25 的服务器管理套件。** 包含秒杀剑、禁言系统、服务器暂停、资源包推送、玩家保护和离线玩家数据查询——通过 `config.yml` 和 `messages.yml` 配置。
@@ -197,6 +199,8 @@ TheKillPlugin 是一个适用于 Paper 26.3 / Java 25 的服务器管理套件�
 
 
 # TheKillPlugin
+
+***If you need to contact the developer, you can email 'Thekill.Plugin@outlook.com'***
 
 **This plugin is provided as-is, only for a specific version, and compatibility with other versions or plugins isn't guaranteed. Continuous maintenance or feature requests aren't promised. MIT lets you fork and modify it yourself.**
 
