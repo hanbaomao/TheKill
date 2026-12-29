@@ -19,7 +19,6 @@ import org.bukkit.inventory.meta.SkullMeta;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -60,6 +59,15 @@ public class KillGui implements Listener {
             s = s.replace(pairs[i], pairs[i + 1]);
         }
         return s;
+    }
+
+    private void logInfo(String key, String... pairs) {
+        String text = msg(key);
+        if (text.isEmpty()) return;
+        for (int i = 0; i + 1 < pairs.length; i += 2) {
+            text = text.replace(pairs[i], pairs[i + 1]);
+        }
+        Bukkit.getLogger().info("[TheKill] " + text);
     }
 
     private List<Component> loreList(String key, String... pairs) {
@@ -165,6 +173,7 @@ public class KillGui implements Listener {
                 plugin.reloadConfig();
                 plugin.loadMessages();
                 send(sender, msg("config-reloaded"));
+                logInfo("log-gui-reload", "{player}", sender.getName());
             }
             case "0", "close" -> send(sender, msg("gui-closed"));
             default -> printRoot(sender);
@@ -323,8 +332,16 @@ public class KillGui implements Listener {
 
     private void handleMain(Player p, int slot, boolean right) {
         switch (slot) {
-            case 10 -> { p.getInventory().addItem(KillUtil.createKillSword()); send(p, fmt("gui-given-kill", "{target}", p.getName())); }
-            case 11 -> { p.getInventory().addItem(KillUtil.createKickBanSword()); send(p, fmt("gui-given-kickban", "{target}", p.getName())); }
+            case 10 -> {
+                p.getInventory().addItem(KillUtil.createKillSword());
+                send(p, fmt("gui-given-kill", "{target}", p.getName()));
+                logInfo("log-gui-give-kill-self", "{player}", p.getName());
+            }
+            case 11 -> {
+                p.getInventory().addItem(KillUtil.createKickBanSword());
+                send(p, fmt("gui-given-kickban", "{target}", p.getName()));
+                logInfo("log-gui-give-kickban-self", "{player}", p.getName());
+            }
             case 12 -> { togglePause(p); openMain(p); }
             case 13 -> { if (right) cycleForce(p); else toggleGlobal(p); openMain(p); }
             case 14 -> { toggleGlow(p, p.getName()); openMain(p); }
@@ -338,6 +355,7 @@ public class KillGui implements Listener {
                     plugin.reloadConfig();
                     plugin.loadMessages();
                     send(p, msg("config-reloaded"));
+                    logInfo("log-gui-reload", "{player}", p.getName());
                     openMain(p);
                 } else {
                     send(p, msg("gui-no-permission"));
@@ -361,10 +379,18 @@ public class KillGui implements Listener {
         }
         switch (slot) {
             case 10 -> {
-                if (tp != null) { tp.getInventory().addItem(KillUtil.createKillSword()); send(p, fmt("gui-given-kill", "{target}", t)); }
+                if (tp != null) {
+                    tp.getInventory().addItem(KillUtil.createKillSword());
+                    send(p, fmt("gui-given-kill", "{target}", t));
+                    logInfo("log-gui-give-kill-target", "{player}", p.getName(), "{target}", t);
+                }
             }
             case 11 -> {
-                if (tp != null) { tp.getInventory().addItem(KillUtil.createKickBanSword()); send(p, fmt("gui-given-kickban", "{target}", t)); }
+                if (tp != null) {
+                    tp.getInventory().addItem(KillUtil.createKickBanSword());
+                    send(p, fmt("gui-given-kickban", "{target}", t));
+                    logInfo("log-gui-give-kickban-target", "{player}", p.getName(), "{target}", t);
+                }
             }
             case 12 -> {
                 if (tp != null) { toggleMute(p, t); openPlayerActions(p, tp); }
@@ -377,22 +403,28 @@ public class KillGui implements Listener {
             }
             case 15 -> {
                 printPlayerData(p, t);
+                logInfo("log-gui-view-data", "{player}", p.getName(), "{target}", t);
                 p.closeInventory();
             }
         }
     }
 
     private void togglePause(CommandSender s) {
-        if (plugin.isServerPaused()) plugin.resumeServer();
-        else plugin.pauseServer(s);
+        if (plugin.isServerPaused()) {
+            plugin.resumeServer(s);
+        } else {
+            plugin.pauseServer(s);
+        }
         send(s, fmt("gui-pause-changed", "{status}", plugin.isServerPaused() ? msg("gui-status-paused") : msg("gui-status-running")));
     }
 
     private void toggleGlobal(CommandSender s) {
         boolean cur = plugin.getConfig().getBoolean("global-enabled", true);
-        plugin.getConfig().set("global-enabled", !cur);
+        boolean now = !cur;
+        plugin.getConfig().set("global-enabled", now);
         plugin.saveConfig();
-        send(s, fmt("gui-global-toggled", "{status}", !cur ? msg("gui-status-on") : msg("gui-status-off")));
+        send(s, fmt("gui-global-toggled", "{status}", now ? msg("gui-status-on") : msg("gui-status-off")));
+        logInfo(now ? "log-gui-global-on" : "log-gui-global-off", "{player}", s.getName());
     }
 
     private void cycleForce(CommandSender s) {
@@ -401,9 +433,10 @@ public class KillGui implements Listener {
         plugin.getConfig().set("force-mode", next);
         plugin.saveConfig();
         send(s, fmt("gui-force-changed", "{mode}", msg("gui-force-" + next)));
+        logInfo("log-gui-force", "{player}", s.getName(), "{mode}", msg("gui-force-" + next));
     }
 
-    private void toggleList(CommandSender s, String configKey, String name, String resultKey, String onKey, String offKey) {
+    private void toggleList(CommandSender s, String configKey, String name, String resultKey, String onKey, String offKey, String logOnKey, String logOffKey) {
         List<String> list = new ArrayList<>(plugin.getConfig().getStringList(configKey));
         boolean added;
         if (list.contains(name)) {
@@ -416,18 +449,19 @@ public class KillGui implements Listener {
         plugin.getConfig().set(configKey, list);
         plugin.saveConfig();
         send(s, fmt(resultKey, "{target}", name, "{status}", added ? msg(onKey) : msg(offKey)));
+        logInfo(added ? logOnKey : logOffKey, "{player}", s.getName(), "{target}", name);
     }
 
     private void toggleMute(CommandSender s, String name) {
-        toggleList(s, "muted-players", name, "gui-toggled-mute", "gui-status-muted", "gui-status-unmuted");
+        toggleList(s, "muted-players", name, "gui-toggled-mute", "gui-status-muted", "gui-status-unmuted", "log-gui-mute-on", "log-gui-mute-off");
     }
 
     private void toggleProtect(CommandSender s, String name) {
-        toggleList(s, "protected-players", name, "gui-toggled-protect", "gui-status-protected", "gui-status-unprotected");
+        toggleList(s, "protected-players", name, "gui-toggled-protect", "gui-status-protected", "gui-status-unprotected", "log-gui-protect-on", "log-gui-protect-off");
     }
 
     private void toggleRepair(CommandSender s, String name) {
-        toggleList(s, "repair-players", name, "gui-toggled-repair", "gui-status-repair", "gui-status-normal");
+        toggleList(s, "repair-players", name, "gui-toggled-repair", "gui-status-repair", "gui-status-normal", "log-gui-repair-on", "log-gui-repair-off");
     }
 
     private void toggleGlow(CommandSender s, String name) {
@@ -452,6 +486,7 @@ public class KillGui implements Listener {
             else { plugin.clearPlayerGlow(tp); plugin.logGlowToggle(tp, false); }
         }
         send(s, fmt("gui-toggled-glow", "{target}", name, "{status}", on ? msg("gui-status-on") : msg("gui-status-off")));
+        logInfo(on ? "log-gui-glow-on" : "log-gui-glow-off", "{player}", s.getName(), "{target}", name);
     }
 
     private void printRoot(CommandSender s) {

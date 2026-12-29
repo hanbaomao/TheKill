@@ -112,7 +112,7 @@ public class TheKillPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        resumeServer();
+        resumeServer("控制台");
         if (glowTask != null) glowTask.cancel();
         if (pauseTitleTask != null) pauseTitleTask.cancel();
         if (packageManager != null) packageManager.shutdown();
@@ -202,6 +202,14 @@ public class TheKillPlugin extends JavaPlugin {
     }
 
     public void resumeServer() {
+        resumeServer("控制台");
+    }
+
+    public void resumeServer(CommandSender sender) {
+        resumeServer(sender instanceof Player p ? p.getName() : "控制台");
+    }
+
+    public void resumeServer(String senderName) {
         if (!serverPaused) return;
         serverPaused = false;
 
@@ -214,6 +222,11 @@ public class TheKillPlugin extends JavaPlugin {
         if (!repairList.isEmpty()) {
             getConfig().set("repair-players", new ArrayList<String>());
             saveConfig();
+        }
+
+        String logResume = messages.getString("log-resume", "");
+        if (!logResume.isEmpty()) {
+            getLogger().info("[TheKill] " + logResume.replace("{sender}", senderName));
         }
 
         Component prefix = TextUtil.parse(messages.getString("server-resume-prefix", ""));
