@@ -302,6 +302,7 @@ help-other:
   - "&e/thekill see off [player] &7- 关闭实体高亮（不填玩家则为自己）"
   - "&e/thekill see list &7- 查看已开启实体高亮的玩家名单"
   - "&e/thekill cb list &7- 查看已加载的命令方块（需 CB 白名单）"
+  - "&e/thekill gui &7- 打开 GUI 管理面板（需 gui-players 白名单或 OP）"
 help-console:
   - "&6--- [管理] 原版封禁/踢出指令 ---"
   - "&c/ban <player> [原因] &7- 永久封禁玩家"
@@ -349,6 +350,9 @@ help-console:
   - "&6--- [控制台] 玩家数据查询 ---"
   - "&c/thekill allplayerlist &7- 查询所有已加入过服务器的玩家数据"
   - "&c/thekill allplayerlist <player|@选择器> &7- 查询指定玩家的数据"
+  - "&6--- [控制台] GUI 管理面板 ---"
+  - "&c/thekill gui &7- 输出编号文本管理菜单"
+  - "&c/thekill gui <编号> &7- 执行对应菜单操作"
   - "&6--- [控制台] 实体高亮与系统 ---"
   - "&c/thekill see forceon <player> &7- 强制开启指定玩家的实体高亮"
   - "&c/thekill see forceoff <player> &7- 取消指定玩家的强制实体高亮"
