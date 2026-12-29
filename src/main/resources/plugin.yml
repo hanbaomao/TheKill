@@ -1,7 +1,7 @@
 name: TheKillPlugin
-version: 3.0
+version: 4.0
 main: com.thekill.TheKillPlugin
-api-version: '26.3'
+api-version: '26.1'
 commands:
   thekill:
     description: TheKill 秒杀剑主命令
