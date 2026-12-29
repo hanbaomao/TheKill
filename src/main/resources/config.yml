@@ -22,6 +22,8 @@ repair-players: []
 cb-allowed-players: []
 # 保护玩家名单（除控制台和他自己外，他人/实体/命令不能对他执行任何行动）
 protected-players: []
+# 允许使用 /thekill gui 管理面板的玩家白名单（OP 不受限制）
+gui-players: []
 
 # 替换指令列表（前面加 # 即可关闭该替换，如：# - ban）
 replacement-commands:

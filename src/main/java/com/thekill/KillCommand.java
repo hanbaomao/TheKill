@@ -121,6 +121,8 @@ public class KillCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
             }
+        } else if (cat.equals("gui")) {
+            // 权限由 KillGui 内部按 gui-players / OP / 控制台判断
         } else if (cat.equals("package") || cat.equals("protect") || cat.equals("allplayerlist")) {
             if (!isConsole) return noConsole(sender);
         } else {
@@ -705,6 +707,10 @@ public class KillCommand implements CommandExecutor, TabCompleter {
                 handleAllPlayerList(sender, args);
                 return true;
 
+            case "gui":
+                plugin.getKillGui().handleCommand(sender, Arrays.copyOfRange(args, 1, args.length));
+                return true;
+
             case "reload":
                 if (!isConsole) return noConsole(sender);
                 plugin.reloadConfig();
@@ -1127,14 +1133,26 @@ public class KillCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             List<String> subs = new ArrayList<>();
             if (sender instanceof ConsoleCommandSender) {
-                subs = Arrays.asList("kill", "kickban", "speak", "server", "repair", "cb", "see", "protect", "allplayerlist", "reload", "unload", "help", "package");
+                subs = Arrays.asList("kill", "kickban", "speak", "server", "repair", "cb", "see", "protect", "allplayerlist", "gui", "reload", "unload", "help", "package");
             } else {
-                subs = Arrays.asList("kill", "kickban", "speak", "see", "help");
+                subs = Arrays.asList("kill", "kickban", "speak", "see", "help", "gui");
             }
             return fastComplete(args[0], subs.toArray(new String[0]));
         }
 
         String cat = args[0].toLowerCase();
+        if (cat.equals("gui")) {
+            if (sender instanceof ConsoleCommandSender) {
+                if (args.length == 2) {
+                    return fastComplete(args[1], "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+                            "pause", "global", "force", "mute", "protect", "players", "repair", "packages", "reload");
+                }
+                if (args.length == 3 && Arrays.asList("4", "5", "6", "7", "mute", "protect", "players", "repair").contains(args[1].toLowerCase())) {
+                    return getPlayerCompletions(args[2]);
+                }
+            }
+            return new ArrayList<>();
+        }
         if (cat.equals("package")) {
             return completePackage(args);
         }

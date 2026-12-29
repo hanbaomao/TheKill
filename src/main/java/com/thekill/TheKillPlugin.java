@@ -36,6 +36,7 @@ public class TheKillPlugin extends JavaPlugin {
     private VanillaCommandOverride vanillaOverride;
     private PackageManager packageManager;
     private PlayerDataManager playerDataManager;
+    private KillGui killGui;
     private final Map<UUID, Set<UUID>> playerGlowingEntities = new HashMap<>();
 
     @Override
@@ -72,6 +73,9 @@ public class TheKillPlugin extends JavaPlugin {
         playerDataManager = new PlayerDataManager(this);
         playerDataManager.init();
 
+        killGui = new KillGui(this);
+        getServer().getPluginManager().registerEvents(killGui, this);
+
         getServer().getPluginManager().registerEvents(new KillListener(this), this);
         startGlowTask();
 
@@ -103,6 +107,8 @@ public class TheKillPlugin extends JavaPlugin {
     public PackageManager getPackageManager() { return packageManager; }
 
     public PlayerDataManager getPlayerDataManager() { return playerDataManager; }
+
+    public KillGui getKillGui() { return killGui; }
 
     @Override
     public void onDisable() {

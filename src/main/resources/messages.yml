@@ -335,3 +335,135 @@ help-console:
   - "&c/thekill see forcelist &7- 查看强制高亮名单"
   - "&c/thekill reload &7- 重载配置文件"
   - "&c/thekill unload &7- 立即卸载插件"
+# ================= GUI 管理面板 =================
+gui-title-main: "&8TheKill 管理面板"
+gui-title-mute: "&8禁言管理"
+gui-title-protect: "&8玩家保护"
+gui-title-players: "&8在线玩家管理"
+gui-title-player-actions: "&8玩家操作: {player}"
+gui-title-repair: "&8修复人员管理"
+gui-title-packages: "&8数据包状态"
+
+gui-no-permission: "&c你不在 GUI 管理白名单内，没有权限！"
+gui-use-click: "&c请在 GUI 中点击操作。"
+gui-closed: "&a已关闭面板。"
+gui-player-offline: "&c该玩家已离线。"
+gui-no-players: "&7当前没有在线玩家。"
+
+gui-status-on: "&a开启"
+gui-status-off: "&c关闭"
+gui-status-paused: "&c已暂停"
+gui-status-running: "&a运行中"
+gui-status-muted: "&c已禁言"
+gui-status-unmuted: "&a未禁言"
+gui-status-protected: "&a已保护"
+gui-status-unprotected: "&7未保护"
+gui-status-repair: "&a修复人员"
+gui-status-normal: "&7普通"
+
+gui-force-0: "未强制"
+gui-force-1: "强制全体开启"
+gui-force-2: "强制全体关闭"
+
+gui-item-kill-name: "&4秒杀剑"
+gui-item-kill-lore:
+  - "&7左键: 给予自己秒杀剑"
+gui-item-kickban-name: "&e踢人/封禁剑"
+gui-item-kickban-lore:
+  - "&7左键: 给予自己踢人/封禁剑"
+gui-item-pause-name: "&6服务器暂停/恢复"
+gui-item-pause-lore:
+  - "&7当前: {status}"
+  - "&e左键: 切换状态"
+gui-item-global-name: "&b全局秒杀开关"
+gui-item-global-lore:
+  - "&7全局: {global}"
+  - "&7强制模式: {force}"
+  - "&e左键: 切换全局开关"
+  - "&e右键: 切换强制模式"
+gui-item-glow-name: "&d实体高亮"
+gui-item-glow-lore:
+  - "&7当前: {status}"
+  - "&e左键: 切换自己"
+gui-item-mute-name: "&e禁言管理"
+gui-item-mute-lore:
+  - "&7左键打开"
+gui-item-protect-name: "&a玩家保护"
+gui-item-protect-lore:
+  - "&7左键打开"
+gui-item-players-name: "&b在线玩家管理"
+gui-item-players-lore:
+  - "&7左键打开"
+gui-item-repair-name: "&6修复人员管理"
+gui-item-repair-lore:
+  - "&7左键打开"
+gui-item-packages-name: "&7数据包状态"
+gui-item-packages-lore:
+  - "&7左键打开"
+gui-item-reload-name: "&c重载配置"
+gui-item-reload-lore:
+  - "&7仅 OP/控制台可用"
+gui-item-close-name: "&c关闭"
+gui-item-close-lore:
+  - "&7左键关闭"
+gui-item-back-name: "&e返回主菜单"
+gui-item-back-lore:
+  - "&7左键返回"
+
+gui-item-player-head-lore-status: "&7状态: {status}"
+gui-item-player-head-lore-mute: "&e左键: 切换禁言"
+gui-item-player-head-lore-protect: "&e左键: 切换保护"
+gui-item-player-head-lore-repair: "&e左键: 切换修复人员"
+gui-item-player-head-lore-open: "&e左键: 打开玩家操作"
+
+gui-action-give-kill-name: "&4给予秒杀剑"
+gui-action-give-kill-lore:
+  - "&7左键: 给予目标秒杀剑"
+gui-action-give-kickban-name: "&e给予踢人/封禁剑"
+gui-action-give-kickban-lore:
+  - "&7左键: 给予目标踢人/封禁剑"
+gui-action-toggle-mute-name: "&e切换禁言"
+gui-action-toggle-mute-lore:
+  - "&7左键: 切换目标禁言状态"
+gui-action-toggle-protect-name: "&a切换保护"
+gui-action-toggle-protect-lore:
+  - "&7左键: 切换目标保护状态"
+gui-action-toggle-glow-name: "&d切换实体高亮"
+gui-action-toggle-glow-lore:
+  - "&7左键: 切换目标高亮状态"
+gui-action-view-data-name: "&b查看玩家数据"
+gui-action-view-data-lore:
+  - "&7左键: 在聊天栏查看数据"
+
+gui-given-kill: "&a已给予 {target} 秒杀剑。"
+gui-given-kickban: "&a已给予 {target} 踢人/封禁剑。"
+gui-toggled-mute: "&a已切换 {target} 的禁言状态: {status}"
+gui-toggled-protect: "&a已切换 {target} 的保护状态: {status}"
+gui-toggled-repair: "&a已切换 {target} 的修复人员状态: {status}"
+gui-toggled-glow: "&a已切换 {target} 的实体高亮状态: {status}"
+gui-global-toggled: "&a全局秒杀已切换: {status}"
+gui-force-changed: "&a强制模式已切换: {mode}"
+gui-pause-changed: "&a服务器状态: {status}"
+
+gui-package-none: "&7无数据包。"
+gui-package-name: "&f{name}"
+gui-package-lore-global: "&7全局模式: {global}"
+gui-package-lore-time: "&7时间: {time}"
+
+gui-console-header: "&6========== TheKill 控制台管理面板 =========="
+gui-console-root:
+  - "&e[1] &f暂停/恢复服务器 &7(当前: {paused}) &7-> /thekill gui 1"
+  - "&e[2] &f切换全局秒杀 &7(当前: {global}) &7-> /thekill gui 2"
+  - "&e[3] &f切换强制模式 &7(当前: {force}) &7-> /thekill gui 3"
+  - "&e[4] &f禁言管理 &7-> /thekill gui 4"
+  - "&e[5] &f玩家保护管理 &7-> /thekill gui 5"
+  - "&e[6] &f在线玩家数据 &7-> /thekill gui 6"
+  - "&e[7] &f修复人员管理 &7-> /thekill gui 7"
+  - "&e[8] &f数据包状态 &7-> /thekill gui 8"
+  - "&e[9] &f重载配置 &7-> /thekill gui 9"
+  - "&e[0] &f关闭面板"
+gui-console-hint: "&7输入 &e/thekill gui <编号> &7执行对应操作。"
+gui-console-item: "&e[{index}] &f{name} &7- {status} &7-> /thekill gui {cmd} {name}"
+gui-console-player-item: "&e[{index}] &f{name}"
+gui-console-player-hint: "&7输入 &e/thekill gui 6 <玩家名> &7查看该玩家数据。"
+gui-console-package-item: "&f{name} &7- {status}"
