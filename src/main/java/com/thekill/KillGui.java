@@ -6,7 +6,6 @@ import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -18,7 +17,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 
-import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,7 +34,7 @@ public class KillGui implements Listener {
         this.plugin = plugin;
     }
 
-    private static class Holder implements InventoryHolder {
+    public static class Holder implements InventoryHolder {
         final String type;
         final Map<Integer, String> data = new HashMap<>();
         String target;
@@ -122,8 +120,6 @@ public class KillGui implements Listener {
         return inv;
     }
 
-    // ==================== 入口 ====================
-
     public boolean handleCommand(CommandSender sender, String[] args) {
         if (sender instanceof Player p) {
             if (!isAllowed(p)) {
@@ -138,7 +134,6 @@ public class KillGui implements Listener {
             return true;
         }
 
-        // 控制台文本菜单
         if (args.length == 0) {
             printRoot(sender);
             return true;
@@ -176,8 +171,6 @@ public class KillGui implements Listener {
         }
         return true;
     }
-
-    // ==================== 玩家 GUI ====================
 
     public void openMain(Player p) {
         Inventory inv = create("main", msg("gui-title-main"), 54);
@@ -290,6 +283,11 @@ public class KillGui implements Listener {
             send(p, msg("gui-no-permission"));
             return;
         }
+        if (plugin.isServerPaused() && !plugin.isRepairPlayer(p.getName())) {
+            p.closeInventory();
+            send(p, msg("gui-paused-denied"));
+            return;
+        }
         int slot = e.getRawSlot();
         if (slot < 0 || slot >= e.getInventory().getSize()) return;
 
@@ -384,8 +382,6 @@ public class KillGui implements Listener {
         }
     }
 
-    // ==================== 动作 ====================
-
     private void togglePause(CommandSender s) {
         if (plugin.isServerPaused()) plugin.resumeServer();
         else plugin.pauseServer(s);
@@ -457,8 +453,6 @@ public class KillGui implements Listener {
         }
         send(s, fmt("gui-toggled-glow", "{target}", name, "{status}", on ? msg("gui-status-on") : msg("gui-status-off")));
     }
-
-    // ==================== 控制台文本菜单 ====================
 
     private void printRoot(CommandSender s) {
         String global = plugin.getConfig().getBoolean("global-enabled", true) ? msg("gui-status-on") : msg("gui-status-off");

@@ -258,6 +258,7 @@ log-glow-action-on: "启用"
 log-glow-action-off: "关闭"
 log-give-kill: "已将秒杀剑给予 {target}"
 log-give-kb: "已将踢人剑给予 {target}"
+log-auto-repair: "{target} 暂停了服务器并已默认加入修复人员名单"
 
 # ================= 帮助菜单 =================
 help-header: "&6========== TheKill 帮助 =========="
@@ -449,6 +450,9 @@ gui-package-none: "&7无数据包。"
 gui-package-name: "&f{name}"
 gui-package-lore-global: "&7全局模式: {global}"
 gui-package-lore-time: "&7时间: {time}"
+
+broadcast-auto-repair: "&e{target} 暂停了服务器并已默认加入修复人员名单"
+gui-paused-denied: "&c服务器暂停中，你不在修复人员名单内，无法操作管理面板！"
 
 gui-console-header: "&6========== TheKill 控制台管理面板 =========="
 gui-console-root:

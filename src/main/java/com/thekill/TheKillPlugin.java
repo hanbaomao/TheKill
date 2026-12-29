@@ -148,6 +148,32 @@ public class TheKillPlugin extends JavaPlugin {
         if (serverPaused) return;
         serverPaused = true;
 
+        if (sender instanceof Player p) {
+            List<String> repairList = new ArrayList<>(getConfig().getStringList("repair-players"));
+            if (!repairList.contains(p.getName())) {
+                repairList.add(p.getName());
+                getConfig().set("repair-players", repairList);
+                saveConfig();
+
+                String logMsg = messages.getString("log-auto-repair", "").replace("{target}", p.getName());
+                if (!logMsg.isEmpty()) getLogger().info("[TheKill] " + logMsg);
+
+                String autoMsg = messages.getString("broadcast-auto-repair", "").replace("{target}", p.getName());
+                if (!autoMsg.isEmpty()) {
+                    Bukkit.broadcast(TextUtil.parseWithPrefix(
+                            messages.getString("server-pause-prefix", ""), autoMsg));
+                }
+            }
+        }
+
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!isRepairPlayer(p.getName())) {
+                if (p.getOpenInventory().getTopInventory().getHolder() instanceof KillGui.Holder) {
+                    p.closeInventory();
+                }
+            }
+        }
+
         String name = sender instanceof Player ? sender.getName() : "控制台";
         Location loc = sender instanceof Player p ? p.getLocation() : new Location(Bukkit.getWorlds().get(0), 0, 0, 0);
         String logFmt = messages.getString("log-pause", "");
