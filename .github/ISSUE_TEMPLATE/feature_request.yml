@@ -1,13 +1,12 @@
 name: 功能请求
-description: 提出新功能或改动建议（不保证实现，但我们尽力）
+description: 提出新功能或改动建议
 title: "[Feature] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        注意：本项目不承诺持续维护或实现功能请求，但我们会在这些时间内尽力。MIT 协议允许你自行 fork 修改。
-
+        注意：本项目可能不会持续维护或实现功能请求。
   - type: textarea
     id: problem
     attributes:
