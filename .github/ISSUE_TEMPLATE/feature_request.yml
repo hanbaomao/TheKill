@@ -36,7 +36,5 @@ body:
     attributes:
       label: 确认
       options:
-        - label: "我知道这是功能请求，开发人员可能正在进行其他活动，愿意等待"
-          required: true
         - label: "我已搜索现有 Issue，确认不是重复请求"
           required: true
